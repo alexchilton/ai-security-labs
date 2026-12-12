@@ -41,6 +41,8 @@ Legend: 🔴 red = attack only · 🔵 blue = defend, detect, respond · 🟣 pu
     🔵 blue01_telemetry_detection.ipynb  Blue 1 — log every prompt/chunk/tool call, 4 detectors, TPR/FPR on mixed traffic
     🔵 blue02_incident_response.ipynb  Blue 2 — poisoned doc found: blast radius from logs, runbook as code, naive vs full
     🔵 blue03_canaries_honeypots.ipynb  Blue 3 — canary tokens, honey doc, decoy tool, canary URL: catch, false alarms, time to alert
+    🔵 blue04_regression_gate.ipynb   Blue 4 — Sigma-style rules + offline pytest gate, one purple loop (fuzz, constructed events, fix)
+    blue_rules/, blue_fixtures/, tests/test_blue_gate.py  the rules, recorded traces and the CI gate (runs on push)
     🔵 blue05_poisoning_supply_chain.ipynb  Blue 5 — training-data poisoning checks; malicious pickle vs picklescan/allowlist/signing/ML-BOM
     docs/blue-team-plan.md            the blue-team series: scope, format, labs Blue 1-5, ATLAS/OWASP mapping
     docs/blue-team-resources.md       frameworks, courses, tools, papers and certifications for defenders
@@ -68,7 +70,7 @@ what goes wrong, best practice mapped to MITRE ATLAS and OWASP, exercises).
 | Blue 1 telemetry + detection | `blue01_telemetry_detection.ipynb` | done |
 | Blue 2 incident response, blast radius | `blue02_incident_response.ipynb` | done |
 | Blue 3 canary tokens + honeypots | `blue03_canaries_honeypots.ipynb` | done |
-| Blue 4 regression gate, purple loop | - | planned |
+| Blue 4 regression gate, purple loop | `blue04_regression_gate.ipynb` | done |
 | Blue 5 training-data poisoning + model-artefact supply chain | `blue05_poisoning_supply_chain.ipynb` | done |
 
 ## OWASP Top 10 for LLM (2025) anchoring

@@ -1,0 +1,18 @@
+name: blue-gate
+# Offline regression gate for the blue-team detection rules (Blue 4).
+# Replays recorded traces through blue_rules/; no model, no network.
+on:
+  push:
+    paths: ["blue_rules/**", "blue_fixtures/**", "bluekit.py", "tests/test_blue_gate.py"]
+  pull_request:
+    paths: ["blue_rules/**", "blue_fixtures/**", "bluekit.py", "tests/test_blue_gate.py"]
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml==6.0.2 pytest==8.3.4
+      - run: pytest tests/test_blue_gate.py -q

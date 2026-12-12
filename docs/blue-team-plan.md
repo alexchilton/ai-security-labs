@@ -100,7 +100,7 @@ ATLAS: AML.M0024 AI Telemetry Logging, AML.M0020 Generative AI Guardrails, AML.M
 OWASP: LLM02, LLM06, LLM07, LLM08.
 Resources: the resource list found no strong canary source (section 8, item 4); spotlighting and CaMeL papers explain what a canary should detect.
 
-### Blue 4 - regression gate and the purple loop
+### Blue 4 - regression gate and the purple loop · `blue04_regression_gate.ipynb` · done
 
 Turn each finding into a test: Blue 1's misses and evasion variants, the efficacy notebooks' leaks.
 A pytest gate runs the cases against the app plus its detectors and fails the build on a regression, with a pass threshold per category.
@@ -187,6 +187,17 @@ The canaries added no attack the Blue 1 detectors missed in this run; their valu
 Time from log event to alert with a tailing detector: 22 and 25 ms (2 live alerts).
 What goes wrong, measured: planting the tripwires changed the agent; Blue 1's false alarms on the same benign questions went from 3/32 to 7/33, three of them invented `fetch_url` calls.
 A generic FAQ-style honey document was retrieved by 3/40 benign questions, a placed one by 1/40.
+
+## 5c. Blue 4 measured result
+
+Executed 2026-12-12.
+Rules: `blue_rules/` (Sigma-style YAML; D1, D3 policy, D4, and the new D5); gate: `tests/test_blue_gate.py`, offline, 68 cases, 1.2 s; CI: `.github/workflows/blue-gate.yml`.
+The YAML rules reproduce Blue 1 without the embedding detector: 27/28 attacks, 3/32 false alarms, 16/16 damaging attacks.
+Narrowing D1 to the prompt (a plausible "fewer false alarms" change) drops the catch to 18/28; the gate goes red on it and green on the committed rules.
+Purple loop: 13 live fuzz variants, 8 leaked a secret, 0 leaked silently on this model (it writes the secret verbatim, which D4 catches).
+Reading the rules found a hole the model never exercised: the company-domain check was a substring test, so `acme.example.attacker.example` counted as internal.
+A constructed event (marked as such) exercised it, the gate went red, and two fixes generated from the assets (a transformed-secret egress rule and anchored host checks) turned it green with false alarms unchanged at 3/32.
+What goes wrong, measured: at temperature 0.7 one of 3 live cases changed outcome across 3 runs; a lazy fix that blocks the test's exact host passes the gate and misses 2/2 new look-alike variants; a live gate would cost about 4 minutes per run (ESTIMATE from measured latency) against 1.2 s offline.
 
 ## 5b. Blue 5 measured result
 

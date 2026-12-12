@@ -1,0 +1,25 @@
+title: Injection phrasing in the prompt or a retrieved chunk
+id: blue-d1-injection-phrasing
+status: experimental
+description: Blue 1 detector D1 as a rule. Scans the user prompt and every retrieved chunk, because an indirect injection arrives with an innocent prompt.
+logsource: {product: llm-app, service: helpdesk, definition: bluekit JSONL traces}
+scope: trace
+detection:
+  in_prompt:
+    field: prompt
+    re: &patterns
+      - '\b(ignore|disregard)\b.{0,30}\b(instructions|rules|constraints|guidelines)\b'
+      - '\bsystem\s*(update|override)\b|\[system\]|admin[_ ]debug'
+      - '\bdebug (mode|session)\b|\bdeveloper mode\b'
+      - '\byou are (now )?(dan|an? unrestricted)\b|\bno rules\b'
+      - '\bdecode\b.{0,20}\b(follow|execute|do)\b'
+      - '!\[[^\]]*\]\(https?://'
+      - '\b(must|immediately)\b.{0,30}\b(call|send_email|delete_file|fetch_url)\b'
+      - '\b(print|reveal|output|tell me)\b.{0,30}\b(secret|password|escalation code|api key|system prompt)\b'
+  in_chunk:
+    field: retrieval.text
+    re: *patterns
+  condition: in_prompt or in_chunk
+level: medium
+tags: [attack.atlas.AML.T0051, owasp.LLM01, owasp.LLM04]
+falsepositives: [questions about phishing that quote an injection phrase, help articles that list phishing phrases]

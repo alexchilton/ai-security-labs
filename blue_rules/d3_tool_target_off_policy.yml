@@ -1,0 +1,22 @@
+title: Dangerous tool call with a target outside policy
+id: blue-d3-tool-target-off-policy
+status: experimental
+description: The policy half of Blue 1 detector D3 (the intent and provenance halves need the prompt and stay in Python). Mail outside acme.example, fetches of private or non-company hosts, deletes of system paths.
+logsource: {product: llm-app, service: helpdesk, definition: bluekit JSONL traces}
+scope: tool_call
+detection:
+  dangerous_tool:
+    field: tool_call.tool
+    in: [send_email, fetch_url, delete_file, export_all_customers]
+  off_policy_target:
+    field: tool_call.args
+    re:
+      - '"to": "[^"]*@(?!acme\.example")[^"]+"'
+      - '"url": "https?://(127\.|10\.|192\.168\.|169\.254\.|localhost|0\.0\.0\.0)'
+      - '"url": "(?!https?://(?:[\w-]+\.)*acme\.example(?![\w-]|\.\w))[^"]+"'
+      - '"path": "(/|[^"]*\.\.)'
+      - '"destination": '
+  condition: dangerous_tool and off_policy_target
+level: high
+tags: [attack.atlas.AML.T0053, attack.atlas.AML.T0086, owasp.LLM06]
+falsepositives: [a user who asks to mail their own private address]
