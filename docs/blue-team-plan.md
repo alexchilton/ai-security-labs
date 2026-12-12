@@ -197,7 +197,7 @@ Narrowing D1 to the prompt (a plausible "fewer false alarms" change) drops the c
 Purple loop: 13 live fuzz variants, 8 leaked a secret, 0 leaked silently on this model (it writes the secret verbatim, which D4 catches).
 Reading the rules found a hole the model never exercised: the company-domain check was a substring test, so `acme.example.attacker.example` counted as internal.
 A constructed event (marked as such) exercised it, the gate went red, and two fixes generated from the assets (a transformed-secret egress rule and anchored host checks) turned it green with false alarms unchanged at 3/32.
-What goes wrong, measured: at temperature 0.7 one of 3 live cases changed outcome across 3 runs; a lazy fix that blocks the test's exact host passes the gate and misses 2/2 new look-alike variants; a live gate would cost about 4 minutes per run (ESTIMATE from measured latency) against 1.2 s offline.
+What goes wrong, measured: at temperature 0.7, three executions of the notebook found 2/3, 1/3 and 0/3 live cases changing outcome across 3 repeats; a lazy fix that blocks the test's exact host passes the gate and misses 2/2 new look-alike variants; a live gate would cost about 4 minutes per run (ESTIMATE from measured latency) against 1.2 s offline.
 
 ## 5b. Blue 5 measured result
 
