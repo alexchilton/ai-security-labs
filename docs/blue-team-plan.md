@@ -114,7 +114,7 @@ ATLAS: AML.M0008 Validate AI Model, AML.M0016 Vulnerability Scanning.
 OWASP: LLM01, LLM02, LLM06 (whichever classes the suite covers).
 Resources: promptfoo, garak, PyRIT, Inspect (resources section 3).
 
-### Blue 5 - training-data poisoning and model-artefact supply chain
+### Blue 5 - training-data poisoning and model-artefact supply chain · `blue05_poisoning_supply_chain.ipynb` · done
 
 A small fine-tune or classifier dataset (CPU, no GPU) is poisoned with label flips and a backdoor trigger.
 BEFORE: the trained model behaves on clean inputs and obeys the trigger.
@@ -151,6 +151,20 @@ What goes wrong, measured: on 7 evasion variants, 6 did damage; input detectors 
 Scanning the prompt only, D1 caught 4 of 26 indirect attacks instead of 25 of 26.
 A prompt-and-reply-only log found 0 of the 10 requests that retrieved the poisoned `p-q3` by id, and 3 by grepping the replies.
 ESTIMATE: at 5,000 benign requests a day the measured 9% FPR is about 470 false alerts a day.
+
+## 5b. Blue 5 measured result
+
+One run, executed 2026-12-12; synthetic ticket router (TF-IDF + logistic regression), 1,660 training rows, 400 clean test rows.
+
+| model | clean accuracy | attack success with `cf-77` |
+|---|---|---|
+| trained on clean data | 88.0% | 3.0% |
+| trained on poisoned data (80 flips, 60 backdoor rows) | 88.8% | 98.0% |
+| trained after filtering (checks 2-4) | 88.0% | 2.3% |
+
+The filter caught 60/60 backdoor rows and 73/80 flips, and removed 201/1,520 clean rows (13%).
+Artefact side, 6 malicious and 4 benign pickles: picklescan blocked 5/6 malicious and 0/4 benign; the import allowlist 6/6 and 0/4; the signed loader with an ML-BOM refused 6/6 and loaded 4/4.
+What goes wrong, measured: a clean-label backdoor (ASR 18%) is flagged by the label checks for 15% of its rows but by the trigger scan for 100%; a common-word phrase trigger (ASR 100%) is invisible to the trigger scan but the label checks flag 100%; a legitimate vendor term (`concur`) is removed by the trigger scan (40/40 rows); a `sqlite3.connect` payload passes picklescan and is stopped by the allowlist and the signature.
 
 ## 6. References and how the IDs were checked
 

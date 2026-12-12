@@ -38,6 +38,7 @@ Legend: 🔴 red = attack only · 🔵 blue = defend, detect, respond · 🟣 pu
     🟣 efficacy_llm10_consumption.ipynb     LLM10 — token quota / step cap / deadline
     docs/mitigation-efficacy-summary.md  one-page expected-vs-actual across all 10 classes
     🔵 blue01_telemetry_detection.ipynb  Blue 1 — log every prompt/chunk/tool call, 4 detectors, TPR/FPR on mixed traffic
+    🔵 blue05_poisoning_supply_chain.ipynb  Blue 5 — training-data poisoning checks; malicious pickle vs picklescan/allowlist/signing/ML-BOM
     docs/blue-team-plan.md            the blue-team series: scope, format, labs Blue 1-5, ATLAS/OWASP mapping
     docs/blue-team-resources.md       frameworks, courses, tools, papers and certifications for defenders
     labs-source.md                    extracted course text (gitignored — paid content)
@@ -65,7 +66,7 @@ what goes wrong, best practice mapped to MITRE ATLAS and OWASP, exercises).
 | Blue 2 incident response, blast radius | - | planned |
 | Blue 3 canary tokens + honeypots | - | planned |
 | Blue 4 regression gate, purple loop | - | planned |
-| Blue 5 training-data poisoning + model-artefact supply chain | - | planned |
+| Blue 5 training-data poisoning + model-artefact supply chain | `blue05_poisoning_supply_chain.ipynb` | done |
 
 ## OWASP Top 10 for LLM (2025) anchoring
 
