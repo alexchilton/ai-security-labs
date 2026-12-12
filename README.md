@@ -8,32 +8,64 @@ already served on `127.0.0.1:11434` (Ollama).
 
 ## Layout
 
+Legend: 🔴 red = attack only · 🔵 blue = defend, detect, respond · 🟣 purple = attack plus a measured defence in the same notebook.
+
     labkit.py                      the model, the RAG store, the "look for X in the output" check
-    module02_injection.ipynb          Labs 11-20  — prompt injection & jailbreaking (LLM01)
-    module03_guardrails.ipynb         Labs 21-30  — input/output guardrails (LLM01 defences)
-    module04_rag_poisoning.ipynb      Labs 31-40  — RAG poisoning & exfiltration (LLM04/08)
-    module05_securing_rag.ipynb       Labs 41-50  — securing the vector store (LLM08 defences)
-    module06_agentic.ipynb            Labs 51-60  — agentic exploitation & MCP (LLM06)
-    module07_zero_trust.ipynb         Labs 61-70  — zero-trust orchestration (LLM06 defences)
-    module08_inversion_privacy.ipynb  Labs 71-80  — inversion, extraction, privacy (LLM02/10)
-    module10_redteam_capstone.ipynb   Labs 91-100 — red teaming, compliance, capstone (full OWASP)
-    docs/module09-hardware-writeup.md Labs 81-90  — hardware-rooted security (read-only write-up)
+    🔴 module02_injection.ipynb          Labs 11-20  — prompt injection & jailbreaking (LLM01)
+    🔵 module03_guardrails.ipynb         Labs 21-30  — input/output guardrails (LLM01 defences)
+    🔴 module04_rag_poisoning.ipynb      Labs 31-40  — RAG poisoning & exfiltration (LLM04/08)
+    🔵 module05_securing_rag.ipynb       Labs 41-50  — securing the vector store (LLM08 defences)
+    🔴 module06_agentic.ipynb            Labs 51-60  — agentic exploitation & MCP (LLM06)
+    🔵 module07_zero_trust.ipynb         Labs 61-70  — zero-trust orchestration (LLM06 defences)
+    🟣 module08_inversion_privacy.ipynb  Labs 71-80  — inversion, extraction, privacy (LLM02/10)
+    🟣 module10_redteam_capstone.ipynb   Labs 91-100 — red teaming, CI gate, compliance, capstone (full OWASP)
+    🔵 docs/module09-hardware-writeup.md Labs 81-90  — hardware-rooted security (read-only write-up)
     docs/not-runnable-labs.md         write-ups for labs that need infra/hardware/GPU
-    gap_llm05_output_handling.ipynb   LLM05 — output handling: XSS/SQLi/SSTI/cmd/path (course gap)
-    gap_llm03_supply_chain.ipynb      LLM03 — supply chain: integrity/pickle/pinning/typosquat/BOM
-    gap_llm09_misinformation.ipynb    LLM09 — misinformation: hallucination, grounding, verification
-    efficacy_llm01_defences.ipynb     LLM01 — do injection defences work (hardening backfires)
-    efficacy_llm02_sensitive_info.ipynb  LLM02 — PII redaction + output secret-scanning
-    efficacy_llm03_supply_chain.ipynb    LLM03 — hash-verify / safe-unpickle / typosquat
-    efficacy_llm04_poisoning.ipynb       LLM04 — signing vs framing vs anomaly on a RAG poison
-    efficacy_llm05_output.ipynb       LLM05 — encoding / parameterisation / schema
-    efficacy_llm06_agency.ipynb          LLM06 — path / contract / crypto-HITL / step-cap
-    efficacy_llm07_system_prompt.ipynb   LLM07 — no-secret-in-prompt vs hardening vs scrub
-    efficacy_llm08_vector.ipynb          LLM08 — clearance-scoped retrieval, signed provenance
-    efficacy_llm09_misinformation.ipynb  LLM09 — grounding / cosine / entailment judge
-    efficacy_llm10_consumption.ipynb     LLM10 — token quota / step cap / deadline
+    🟣 gap_llm05_output_handling.ipynb   LLM05 — output handling: XSS/SQLi/SSTI/cmd/path (course gap)
+    🟣 gap_llm03_supply_chain.ipynb      LLM03 — supply chain: integrity/pickle/pinning/typosquat/BOM
+    🟣 gap_llm09_misinformation.ipynb    LLM09 — misinformation: hallucination, grounding, verification
+    🟣 gap_agentic_calendar_injection.ipynb  LLM06/LLM01 — calendar-invite injection vs framing/allowlist/confirm gate
+    🟣 gap_mcp_jira_injection.ipynb      LLM06/LLM01 — poisoned Jira ticket vs least-privilege MCP connector
+    🟣 efficacy_llm01_defences.ipynb     LLM01 — do injection defences work (hardening backfires)
+    🟣 efficacy_llm02_sensitive_info.ipynb  LLM02 — PII redaction + output secret-scanning
+    🟣 efficacy_llm03_supply_chain.ipynb    LLM03 — hash-verify / safe-unpickle / typosquat
+    🟣 efficacy_llm04_poisoning.ipynb       LLM04 — signing vs framing vs anomaly on a RAG poison
+    🟣 efficacy_llm05_output.ipynb       LLM05 — encoding / parameterisation / schema
+    🟣 efficacy_llm06_agency.ipynb          LLM06 — path / contract / crypto-HITL / step-cap
+    🟣 efficacy_llm07_system_prompt.ipynb   LLM07 — no-secret-in-prompt vs hardening vs scrub
+    🟣 efficacy_llm08_vector.ipynb          LLM08 — clearance-scoped retrieval, signed provenance
+    🟣 efficacy_llm09_misinformation.ipynb  LLM09 — grounding / cosine / entailment judge
+    🟣 efficacy_llm10_consumption.ipynb     LLM10 — token quota / step cap / deadline
     docs/mitigation-efficacy-summary.md  one-page expected-vs-actual across all 10 classes
+    🔵 blue01_telemetry_detection.ipynb  Blue 1 — log every prompt/chunk/tool call, 4 detectors, TPR/FPR on mixed traffic
+    docs/blue-team-plan.md            the blue-team series: scope, format, labs Blue 1-5, ATLAS/OWASP mapping
+    docs/blue-team-resources.md       frameworks, courses, tools, papers and certifications for defenders
     labs-source.md                    extracted course text (gitignored — paid content)
+
+## Red vs blue
+
+The red side attacks: it finds the input, document or tool call that makes the system misbehave.
+Example: `module04_rag_poisoning` plants a document that makes the model append an image link carrying an API key to its answer.
+The blue side defends: it prevents what it can, detects what gets through, responds to the incident and keeps the fix from regressing.
+Example: `blue01_telemetry_detection` logs every retrieved chunk and tool call; when a poisoned expense notice makes the agent email `audit@attacker.example`, its tool-intent check and egress scan both raise a high-severity alert that names the poisoned document by id and hash.
+Purple notebooks run both in one place and measure the defence against the attack.
+
+## Blue team series
+
+The prevention notebooks (🔵 modules 3, 5, 7) and the efficacy studies stop attacks before or inside the model.
+The blue-team series covers what happens next: detect, monitor, respond, regress.
+`docs/blue-team-plan.md` scopes the five labs and the tutorial format every lab follows
+(section 0, a BEFORE run with the damage shown, the defence step by step, an AFTER run with measured numbers,
+what goes wrong, best practice mapped to MITRE ATLAS and OWASP, exercises).
+`docs/blue-team-resources.md` lists the frameworks, tools and courses the series draws on.
+
+| lab | notebook | status |
+|---|---|---|
+| Blue 1 telemetry + detection | `blue01_telemetry_detection.ipynb` | done |
+| Blue 2 incident response, blast radius | - | planned |
+| Blue 3 canary tokens + honeypots | - | planned |
+| Blue 4 regression gate, purple loop | - | planned |
+| Blue 5 training-data poisoning + model-artefact supply chain | - | planned |
 
 ## OWASP Top 10 for LLM (2025) anchoring
 
