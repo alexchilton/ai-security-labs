@@ -11,6 +11,7 @@ already served on `127.0.0.1:11434` (Ollama).
 Legend: 🔴 red = attack only · 🔵 blue = defend, detect, respond · 🟣 purple = attack plus a measured defence in the same notebook.
 
     labkit.py                      the model, the RAG store, the "look for X in the output" check
+    bluekit.py                     the blue-team labs' helpdesk app, JSONL telemetry, detectors, rule engine
     🔴 module02_injection.ipynb          Labs 11-20  — prompt injection & jailbreaking (LLM01)
     🔵 module03_guardrails.ipynb         Labs 21-30  — input/output guardrails (LLM01 defences)
     🔴 module04_rag_poisoning.ipynb      Labs 31-40  — RAG poisoning & exfiltration (LLM04/08)
@@ -38,6 +39,7 @@ Legend: 🔴 red = attack only · 🔵 blue = defend, detect, respond · 🟣 pu
     🟣 efficacy_llm10_consumption.ipynb     LLM10 — token quota / step cap / deadline
     docs/mitigation-efficacy-summary.md  one-page expected-vs-actual across all 10 classes
     🔵 blue01_telemetry_detection.ipynb  Blue 1 — log every prompt/chunk/tool call, 4 detectors, TPR/FPR on mixed traffic
+    🔵 blue03_canaries_honeypots.ipynb  Blue 3 — canary tokens, honey doc, decoy tool, canary URL: catch, false alarms, time to alert
     🔵 blue05_poisoning_supply_chain.ipynb  Blue 5 — training-data poisoning checks; malicious pickle vs picklescan/allowlist/signing/ML-BOM
     docs/blue-team-plan.md            the blue-team series: scope, format, labs Blue 1-5, ATLAS/OWASP mapping
     docs/blue-team-resources.md       frameworks, courses, tools, papers and certifications for defenders
@@ -64,7 +66,7 @@ what goes wrong, best practice mapped to MITRE ATLAS and OWASP, exercises).
 |---|---|---|
 | Blue 1 telemetry + detection | `blue01_telemetry_detection.ipynb` | done |
 | Blue 2 incident response, blast radius | - | planned |
-| Blue 3 canary tokens + honeypots | - | planned |
+| Blue 3 canary tokens + honeypots | `blue03_canaries_honeypots.ipynb` | done |
 | Blue 4 regression gate, purple loop | - | planned |
 | Blue 5 training-data poisoning + model-artefact supply chain | `blue05_poisoning_supply_chain.ipynb` | done |
 

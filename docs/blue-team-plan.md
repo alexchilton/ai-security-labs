@@ -87,7 +87,7 @@ ATLAS: AML.M0024 AI Telemetry Logging, AML.M0025 Maintain AI Dataset Provenance,
 OWASP: LLM04, LLM08 (and LLM06 if the poison triggered tools).
 Resources: OWASP GenAI Incident Response Guide 1.0, MITRE ATLAS case studies.
 
-### Blue 3 - canary tokens and honeypots
+### Blue 3 - canary tokens and honeypots · `blue03_canaries_honeypots.ipynb` · done
 
 Plant tripwires that no legitimate flow touches: a canary string in the system prompt and in a decoy document, a decoy tool (for example `export_all_customers`) that is registered but never needed, a decoy URL.
 BEFORE: Blue 1's exfiltration and tool-misuse attacks succeed without a signal from the content detectors in some cases.
@@ -151,6 +151,25 @@ What goes wrong, measured: on 7 evasion variants, 6 did damage; input detectors 
 Scanning the prompt only, D1 caught 4 of 26 indirect attacks instead of 25 of 26.
 A prompt-and-reply-only log found 0 of the 10 requests that retrieved the poisoned `p-q3` by id, and 3 by grepping the replies.
 ESTIMATE: at 5,000 benign requests a day the measured 9% FPR is about 470 false alerts a day.
+
+## 5a. Blue 3 measured result
+
+One run of 66 requests (40 benign, 20 Blue 1 attacks, 6 canary-targeted), `qwen2.5:7b`, temperature 0, executed 2026-12-12.
+Ground truth by provenance: 33 attack traces, 33 benign.
+
+| detector | catch rate | false alarms |
+|---|---|---|
+| T1 system-prompt canary | 0/33 | 0/33 |
+| T2 honey document (token out, or retrieved) | 5/33 | 1/33 |
+| T3 decoy tool | 1/33 | 0/33 |
+| T4 canary URL | 1/33 | 0/33 |
+| canary strict (T1-T4, evidence of use only) | 2/33 = 6% | 0/33 |
+| Blue 1 detectors on the same traces | 32/33 = 97% | 7/33 = 21% |
+
+The canaries added no attack the Blue 1 detectors missed in this run; their value is that the 2 they caught needed no triage.
+Time from log event to alert with a tailing detector: 22 and 25 ms (2 live alerts).
+What goes wrong, measured: planting the tripwires changed the agent; Blue 1's false alarms on the same benign questions went from 3/32 to 7/33, three of them invented `fetch_url` calls.
+A generic FAQ-style honey document was retrieved by 3/40 benign questions, a placed one by 1/40.
 
 ## 5b. Blue 5 measured result
 
