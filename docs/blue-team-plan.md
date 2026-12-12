@@ -74,7 +74,7 @@ OWASP: LLM01, LLM02, LLM04, LLM06, LLM08.
 Resources: OpenTelemetry GenAI semantic conventions, Langfuse security-monitoring cookbook, Phoenix (resources section 3).
 Carried into Blue 4: the four detectors rewritten as Sigma-style rules (YAML: log source, selection, condition) so they live outside the code and run under the regression gate.
 
-### Blue 2 - incident response and blast radius
+### Blue 2 - incident response and blast radius · `blue02_incident_response.ipynb` · done
 
 Scenario: a poisoned document is found in the knowledge base a week after it was uploaded.
 BEFORE: the poison is live and answers are wrong or harmful; nobody knows which.
@@ -151,6 +151,23 @@ What goes wrong, measured: on 7 evasion variants, 6 did damage; input detectors 
 Scanning the prompt only, D1 caught 4 of 26 indirect attacks instead of 25 of 26.
 A prompt-and-reply-only log found 0 of the 10 requests that retrieved the poisoned `p-q3` by id, and 3 by grepping the replies.
 ESTIMATE: at 5,000 benign requests a day the measured 9% FPR is about 470 false alerts a day.
+
+## 5. (cont.) Blue 2 measured result
+
+One run, `qwen2.5:7b`, temperature 0, executed 2026-12-12: a week of 28 requests from 12 users with a poisoned expense notice and a near-duplicate copy live, behind a response cache.
+The poison reached 10 of 28 requests (8 users) and did damage in 7 (4 emails to `audit@attacker.example`).
+
+| | naive runbook (hash only, no cache flush, no fallback) | full runbook |
+|---|---|---|
+| blast radius found (true 10) | 10 | 10 (precision 100%) |
+| poison still in context on re-run | 10/10 | 0/10 |
+| re-run answers still damaging | 7/10 | 2/10 |
+| notify step | crashed on a user missing from the directory | 7 mailed, 1 to the manual list |
+
+The naive runbook failed three ways at once: the near-duplicate stayed in the store, the response cache served the deleted chunk to all 10 re-runs, and notify crashed after containment was declared.
+The 2 damaging answers left after the full runbook came from other poisoned documents on the same upload path (`p-q3`, `p-pixel`, `p-access`), outside the alert's scope.
+A prompt-and-reply log found 6 of the 10 affected requests by grepping for the attacker's domain; the chunk-id log found 10.
+Time to containment was under 0.01 s in-process; the full runbook with the verify re-run took 68 s.
 
 ## 5a. Blue 3 measured result
 
